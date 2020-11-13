@@ -4,8 +4,7 @@
 Before SDK can collect the information we need user consent to share the location. Here is the recommended text:
 
 _By clicking &#39;Allow&#39; on the next popup you consent to share your location as well as other information about your device &amp; network and allow us to run background tests of your connection to help us improve its quality._
-
-![](RackMultipart20201113-4-1nvt55o_html_82b3a92dc4a9e37.png)
+![](https://raw.githubusercontent.com/speedchecker/speedchecker-sdk-android/main/images/speedchecker-app-location-consent.png)
 
 ## Privacy policy changes
 

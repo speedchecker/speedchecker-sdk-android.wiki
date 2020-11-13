@@ -1,60 +1,50 @@
 ## Please note that wi-fi speed test is not part of the free version
 
 
-Setup &quot;Wi-fi speed test&quot; module
+### Setup &quot;Wi-fi speed test&quot; module
 
-1. Check &quot;SpeedChecker Android SDK: main instruction&quot; documentation.
+**1. Check SpeedCheckerSDK [main instructions](https://github.com/speedchecker/speedchecker-sdk-android).**
 
-2. Initialize SpeedcheckerSDK inside the main activity (_onCreate()_).
+**2. Initialize SpeedcheckerSDK inside the main activity (`onCreate()`).**
+<pre>
+@Override
+public void onCreate() {
+    super.onCreate();
+    SpeedcheckerSDK.init(this);
+}
+</pre>
 
-_@Override_
+**3. To get more accurate test results, please ask Location permission (we ask `ACCESS_COARSE_LOCATION` and `ACCESS_FINE_LOCATION` permissions).**
+<pre>SpeedcheckerSDK.askPermissions(this);</pre>
 
-_public void onCreate() {_
+**4. Implement the `WifiSpeedTestListener` interface and override its methods. (An example below shows a new class with overriding methods but you could implement the interface at MainActivity or somewhere else).**
+<pre>
+import com.speedchecker.android.sdk.Public.WifiSpeedTestListener;
 
-_super.onCreate();_
+public class WifiSpeedTestCallbacks implements WifiSpeedTestListener {
 
-_**SpeedcheckerSDK.init(this);**_
+   @Override
+   public void onTestStarted() {
+      //your code here
+   }
 
-_}_
+   @Override
+   public void onPingStarted() {
+      //your code here
+   }
 
-3. To get more accurate test results, please ask Location permission (we ask _ACCESS\_COARSE\_LOCATION_ and _ACCESS\_FINE\_LOCATION_ permissions).
+   //… other methods here
+}
+</pre>
 
-_**SpeedcheckerSDK.askPermissions(this);**_
+**5. Set the implemented interface.**
+<pre>
+SpeedcheckerSDK.WifiSpeedTest.setOnWifiSpeedTestListener(new WifiSpeedTestCallbacks());
+OR
+SpeedcheckerSDK.WifiSpeedTest.setOnWifiSpeedTestListener(this);
+</pre>
 
-4. Implement the &quot;_WifiSpeedTestListener&quot;_ interface and override its methods. (An example below shows new class with overriding methods but you could implement the interface at MainActivity or somewhere else)
+**6. Start Speed test.**
+<pre>SpeedcheckerSDK.WifiSpeedTest.startTest(this);</pre>
 
-_ **import com.speedchecker.android.sdk.Public.WifiSpeedTestListener;** _
-
-_ **public class WifiSpeedTestCallbacks implements WifiSpeedTestListener {** _
-
-_ **@Override** _
-
-_**public void onTestStarted() {**_
-
-_ **//your code here** _
-
-_ **}** _
-
-_ **@Override** _
-
-_**public void onPingStarted() {**_
-
-_ **//your code here** _
-
-_ **}** _
-
-_ **//… other methods here** _
-
-_ **}** _
-
-5. Set implemented interface.
-
-_**SpeedcheckerSDK.WifiSpeedTest.setOnWifiSpeedTestListener(new WifiSpeedTestCallbacks());**_
-
-_OR_
-
-_**SpeedcheckerSDK.WifiSpeedTest.setOnWifiSpeedTestListener(this);**_
-
-6. Start Speed test.
-
-_**SpeedcheckerSDK.WifiSpeedTest.startTest(this);**_
+**7. That's it!**

@@ -5,256 +5,287 @@
 
 **SpeedcheckerSDK**
 
-_void init(Context context)_
+`void init(Context context)`
 
 This function initialize SDK
 
-_void askPermissions(Activity activity)_
+
+`void askPermissions(Activity activity)`
 
 This function asks required permissions
 
-_void reportConnectionIssue(String connectionIssue)_
+
+`void reportConnectionIssue(Context context, int connectionIssue, String phoneNumber, String comment, IReportConnectionIssue callback)`
 
 This function report connection issue
 
+
 **SpeedcheckerSDK.SpeedTest**
 
-_void startTest(Context context)_
+`void startTest(Context context)`
 
-This function starts a new speed test from your code.
+`void startTest(Context context, SpeedTestOptions options)`
 
-_void setOnSpeedTestListener(SpeedTestListener listener)_
+`void startTest(Context context, Server server)`
+
+`void startTest(Context context, Server server, SpeedTestOptions options)`
+
+`void startTest(Context context, String downloadURL, String uploadURL)`
+
+`void startTest(Context context, String downloadURL, String uploadURL, SpeedTestOptions options)`
+
+These functions start a new speed test from your code.
+
+
+`void setOnSpeedTestListener(SpeedTestListener listener)`
 
 This function sets callbacks which you can use to change Views.
 
-_void interruptTest()_
+
+`void getBestServer(Context context, SpeedTestListener.GetBestServer listener)`
+
+Use this function to get the Server before the test.
+
+
+`void interruptTest()`
 
 This function finishes the current speed test from your code.
 
-_void setAfterTestUserInfoListener(SpeedTestListener.AfterTestUserInfo listener)_
 
-Will register listeners which will fire when user IP and ISP are available (fire after onTestFinished() event)_._
+`void setAfterTestUserInfoListener(SpeedTestListener.AfterTestUserInfo listener)`
 
-_interface AfterTestUserInfo{_
+This function will register listeners which will fire when user IP and ISP are available (fire after onTestFinished() event).
 
-_void getUserInfoCallback(String IP, String ISP);_
 
-_}_
+`interface AfterTestUserInfo{`
 
-Use this interface to get user IP and ISP_._
+`void getUserInfoCallback(String IP, String ISP);`
+
+`}`
+
+Use this interface to get user IP and ISP.
+
 
 **SpeedTestResult**
 
-_Date getDate()_
+`Date getDate()`
 
 Returns a Speed test date
 
-_Float getDownloadSpeed()_
+
+`Float getDownloadSpeed()`
 
 Returns the value of download speed in Mb/s.
 
-_Float getUploadSpeed()_
+
+`Float getUploadSpeed()`
 
 Returns the value of upload speed in Mb/s.
 
-_public Integer getPing()_
+
+`public Integer getPing()`
 
 Returns the value of ping time in ms.
 
-_public double getDownloadTransferredMb()_
+
+`public double getDownloadTransferredMb()`
 
 Returns the value of transferred download data in Mb.
 
-_public double getUploadTransferredMb()_
+
+`public double getUploadTransferredMb()`
 
 Returns the value of transferred upload data in Mb.
 
-_Server getServer()_
+
+`Server getServer()`
 
 Returns the Server object. Please, go to Server classes to get more information.
 
-\* Also, you could find many &quot;helpers&quot; for your flow. Something like _isValid()_ or _hasDownloadSpeed()_.
+
+\* Also, you could find many &quot;helpers&quot; for your flow. Something like `isValid()` or `hasDownloadSpeed()`.
 
 **Server** (this object has public fields)
 
-_String Domain_
+`String Domain`
 
-Returns the value of Server domain name.
+Returns the value of the Server domain name.
 
-_Location Location_
 
-Returns the Location object of Server location.
+`Location Location`
+
+Returns the Location object of the Server location.
 
 **Location** (this object has public fields)
 
-_String CountryCode_
+`String CountryCode`
 
-_String Country_
+`String Country`
 
-_String City_
+`String City`
 
 **SpeedcheckerSDK.WifiSpeedTest**
 
-_void startTest(Context context)_
+`void startTest(Context context)`
 
 This function starts a new wifi speed test from your code.
 
-_void startTest(Context context, int testTimeSeconds)_
+`void startTest(Context context, int testTimeSeconds)`
 
-This function starts a new wifi speed test from your code using test time parameter.
+This function starts a new wifi speed test from your code using the test time parameter.
 
-_void startTest(Context context, double maxTransferDataMb)_
+`void startTest(Context context, double maxTransferDataMb)`
 
-This function starts a new wifi speed test from your code using max transfer data limit in Mb.
+This function starts a new wifi speed test from your code using the max transfer data limit in Mb.
 
-_void startTest(Context context, int testTimeSeconds, double maxTransferDataMb)_
+`void startTest(Context context, int testTimeSeconds, double maxTransferDataMb)`
 
-This function starts a new wifi speed test from your code using test time parameter and max transfer data limit in Mb.
+This function starts a new wifi speed test from your code using the test time parameter and max transfer data limit in Mb.
 
-_void setOnWifiSpeedTestListener(WifiSpeedTestListener listener)_
+`void setOnWifiSpeedTestListener(WifiSpeedTestListener listener)`
 
 This function set callbacks which you can use to change Views.
 
-_void interruptTest()_
+`void interruptTest()`
 
 This function finishes the current wifi speed test from your code.
 
 **WifiSpeedTestResult**
 
-_int getFrequency()_
+`int getFrequency()`
 
 Returns the current frequency in MHz
 
-_int getSignalStrength()_
+`int getSignalStrength()`
 
 Returns the received signal strength indicator of the current 802.11 network, in dBm.
 
-_double getSpeed()_
+`double getSpeed()`
 
 Returns the value of throughput in Mb/s.
 
-_int getRouterLatency()_
+`int getRouterLatency()`
 
 Returns the value of ping time in ms.
 
-_double getLinkSpeed()_
+`double getLinkSpeed()`
 
 Returns the current link speed in Mb/s.
 
-_double getTransferredMb()_
+`double getTransferredMb()`
 
 Returns the transferred data in Mb.
 
 **WifiSpeedTestError**
 
-_public static DEVICE\_NOT\_SUPPORTED_
+`public static DEVICE_NOT_SUPPORTED`
 
-_public static EMPTY\_RESULT_
+`public static EMPTY_RESULT`
 
-_public static NO\_CONNECTION_
+`public static NO_CONNECTION`
 
-_public static USER\_STOPPED\_TEST_
+`public static USER_STOPPED_TEST`
 
-_public static EXCEPTION_
+`public static EXCEPTION`
 
 **ConnectionIssue**
 
-_public static String CALL\_DROP = &quot;CallDrop&quot;;_
+`public static String CALL_DROP = &quot;CallDrop&quot;;`
 
-_public static String POOR\_CALL\_QUALITY = &quot;PoorCallQuality&quot;;_
+`public static String POOR_CALL_QUALITY = &quot;PoorCallQuality&quot;;`
 
-_public static String NO\_SIGNAL = &quot;NoSignal&quot;;_
+`public static String NO_SIGNAL = &quot;NoSignal&quot;;`
 
-_public static String UNABLE\_TO\_MAKE\_A\_CALL = &quot;UnableToMakeACall&quot;;_
+`public static String UNABLE_TO_MAKE_A_CALL = &quot;UnableToMakeACall&quot;;`
 
-_public static String NO\_MOBILE\_INTERNET = &quot;NoMobileInternet&quot;;_
+`public static String NO_MOBILE_INTERNET = &quot;NoMobileInternet&quot;;`
 
-_public static String SLOW\_INTERNET\_SPEED = &quot;SlowInternetSpeed&quot;;_
+`public static String SLOW_INTERNET_SPEED = &quot;SlowInternetSpeed&quot;;`
 
 ### Events (Speed test)
 
-_void onFetchServerFailed()_
+`void onFetchServerFailed()`
 
-Occurs when you have no active server defined in the SDK, or none of them are currently responding over the Internet.
+This occurs when you have no active server defined in the SDK, or none of them are currently responding over the Internet.
 
-_void onTestStarted()_
+`void onTestStarted()`
 
-Occurs when the speed test process started.
+This occurs when the speed test process started.
 
-_void onTestFinished(SpeedTestResult result)_
+`void onTestFinished(SpeedTestResult result)`
 
-Occurs when the speed test finished successfully.
+This occurs when the speed test finished successfully.
 
-_void onPingStarted()_
+`void onPingStarted()`
 
-Occurs when the speed test started to measure user&#39;s latency (ping).
+This occurs when the speed test started to measure user&#39;s latency (ping).
 
-_void onPingFinished(int ping)_
+`void onPingFinished(int ping)`
 
-Occurs when the speed test finishes to measure user&#39;s latency (ping).
+This occurs when the speed test finishes measuring user&#39;s latency (ping).
 
-_void onDownloadTestStarted()_
+`void onDownloadTestStarted()`
 
-Occurs when the speed test starts to measure user&#39;s download speed.
+This occurs when the speed test starts to measure user&#39;s download speed.
 
-_void onDownloadTestProgress(int progress, double speedMbs, double transferredMb)_
+`void onDownloadTestProgress(int progress, double speedMbs, double transferredMb)`
 
 Occurs during the download speed testing process.
 
-void onDownloadTestFinished(_double speedMbs_)
+void onDownloadTestFinished(`double speedMbs`)
 
-Occurs when the speed test finishes to measure user&#39;s download speed.
+This occurs when the speed test finishes measuring user&#39;s download speed.
 
-_void onUploadTestStarted()_
+`void onUploadTestStarted()`
 
-Occurs when the speed test starts to measure user&#39;s download speed.
+This occurs when the speed test starts to measure user&#39;s download speed.
 
-_void onUploadTestProgress(int progress, double speedMbs, double transferredMb)_
+`void onUploadTestProgress(int progress, double speedMbs, double transferredMb)`
 
 Occurs during the upload speed testing process.
 
-_void onUploadTestFinished(double speedMbs);_
+`void onUploadTestFinished(double speedMbs);`
 
-Occurs when the speed test finished to measure user&#39;s upload speed
+Occurs when the speed test finished measuring user&#39;s upload speed
 
-_void onFindingBestServerStarted()_
+`void onFindingBestServerStarted()`
 
-Occurs when the SDK trying to find best server
+Occurs when the SDK trying to find the best server
 
-_void onTestFatalError(String errorMessage)_
+`void onTestFatalError(String errorMessage)`
 
 Occurs when the speed test stopped because of some fatal error
 
-_void onTestInterrupted(String message)_
+`void onTestInterrupted(String message)`
 
-Occurs when the speed test interrupted by user
+Occurs when the speed test interrupted by the user
 
 ### Events (Wifi speed test)
 
-_void onTestStarted();_
+`void onTestStarted();`
 
-Occurs when the wifi speed test process started.
+This occurs when the wifi speed test process started.
 
-_void onPingStarted()_
+`void onPingStarted()`
 
-Occurs when the wifi speed test started to measure user&#39;s router latency (ping).
+This occurs when the wifi speed test started to measure user&#39;s router latency (ping).
 
-_void onPingFinished(int timeMs)_
+`void onPingFinished(int timeMs)`
 
-Occurs when the wifi speed test finished to measure user&#39;s router latency (ping).
+This occurs when the wifi speed test finished measuring user&#39;s router latency (ping).
 
-_void onTestFinished(WifiSpeedTestResult result)_
+`void onTestFinished(WifiSpeedTestResult result)`
 
-Occurs when the wifi speed test finished successfully.
+This occurs when the wifi speed test finished successfully.
 
-_void onTestProgress(int progress, double speedMbs, double transferredMb)_
+`void onTestProgress(int progress, double speedMbs, double transferredMb)`
 
 Occurs during the wifi speed testing process.
 
-_void onTestFatalError(WifiSpeedTestError error)_
+`void onTestFatalError(WifiSpeedTestError error)`
 
-Occurs when the wifi speed test stopped because of some fatal error.
+This occurs when the wifi speed test stopped because of some fatal error.
 
-_void onTestInterrupted(WifiSpeedTestError error)_
+`void onTestInterrupted(WifiSpeedTestError error)`
 
-Occurs when the wifi speed test is interrupted by user.
+This occurs when the wifi speed test is interrupted by the user.

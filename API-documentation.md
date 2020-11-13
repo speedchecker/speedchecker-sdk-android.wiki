@@ -8,17 +8,17 @@
 `void init(Context context)`
 
 This function initialize SDK
-
+***
 
 `void askPermissions(Activity activity)`
 
 This function asks required permissions
-
+***
 
 `void reportConnectionIssue(Context context, int connectionIssue, String phoneNumber, String comment, IReportConnectionIssue callback)`
 
 This function report connection issue
-
+***
 
 **SpeedcheckerSDK.SpeedTest**
 
@@ -35,27 +35,27 @@ This function report connection issue
 `void startTest(Context context, String downloadURL, String uploadURL, SpeedTestOptions options)`
 
 These functions start a new speed test from your code.
-
+***
 
 `void setOnSpeedTestListener(SpeedTestListener listener)`
 
 This function sets callbacks which you can use to change Views.
-
+***
 
 `void getBestServer(Context context, SpeedTestListener.GetBestServer listener)`
 
 Use this function to get the Server before the test.
-
+***
 
 `void interruptTest()`
 
 This function finishes the current speed test from your code.
-
+***
 
 `void setAfterTestUserInfoListener(SpeedTestListener.AfterTestUserInfo listener)`
 
 This function will register listeners which will fire when user IP and ISP are available (fire after onTestFinished() event).
-
+***
 
 `interface AfterTestUserInfo{`
 
@@ -64,57 +64,72 @@ This function will register listeners which will fire when user IP and ISP are a
 `}`
 
 Use this interface to get user IP and ISP.
-
+***
 
 **SpeedTestResult**
 
 `Date getDate()`
 
 Returns a Speed test date
-
+***
 
 `Float getDownloadSpeed()`
 
 Returns the value of download speed in Mb/s.
-
+***
 
 `Float getUploadSpeed()`
 
 Returns the value of upload speed in Mb/s.
-
+***
 
 `public Integer getPing()`
 
 Returns the value of ping time in ms.
-
+***
 
 `public double getDownloadTransferredMb()`
 
 Returns the value of transferred download data in Mb.
-
+***
 
 `public double getUploadTransferredMb()`
 
 Returns the value of transferred upload data in Mb.
+***
 
+`public Float getDownloadCrossTrafficSpeed()`
+
+`public Float getUploadCrossTrafficSpeed()`
+
+Returns cross-traffic speed in Mb/s (for a Wifi connection only).
+***
+
+`public Float getDownloadCrossTrafficTransferredMb()`
+
+`public Float getDownloadCrossTrafficTransferredMb()`
+
+Returns cross-traffic transferred Mb (for a Wifi connection only).
+***
 
 `Server getServer()`
 
 Returns the Server object. Please, go to Server classes to get more information.
+***
 
-
-\* Also, you could find many &quot;helpers&quot; for your flow. Something like `isValid()` or `hasDownloadSpeed()`.
-
+_\* Also, you could find many &quot;helpers&quot; for your flow. Something like `isValid()` or `hasDownloadSpeed()`._
+***
 **Server** (this object has public fields)
 
 `String Domain`
 
 Returns the value of the Server domain name.
-
+***
 
 `Location Location`
 
 Returns the Location object of the Server location.
+***
 
 **Location** (this object has public fields)
 
@@ -123,59 +138,59 @@ Returns the Location object of the Server location.
 `String Country`
 
 `String City`
-
+***
 **SpeedcheckerSDK.WifiSpeedTest**
 
 `void startTest(Context context)`
 
 This function starts a new wifi speed test from your code.
-
+***
 `void startTest(Context context, int testTimeSeconds)`
 
 This function starts a new wifi speed test from your code using the test time parameter.
-
+***
 `void startTest(Context context, double maxTransferDataMb)`
 
 This function starts a new wifi speed test from your code using the max transfer data limit in Mb.
-
+***
 `void startTest(Context context, int testTimeSeconds, double maxTransferDataMb)`
 
 This function starts a new wifi speed test from your code using the test time parameter and max transfer data limit in Mb.
-
+***
 `void setOnWifiSpeedTestListener(WifiSpeedTestListener listener)`
 
 This function set callbacks which you can use to change Views.
-
+***
 `void interruptTest()`
 
 This function finishes the current wifi speed test from your code.
-
+***
 **WifiSpeedTestResult**
 
 `int getFrequency()`
 
 Returns the current frequency in MHz
-
+***
 `int getSignalStrength()`
 
 Returns the received signal strength indicator of the current 802.11 network, in dBm.
-
+***
 `double getSpeed()`
 
 Returns the value of throughput in Mb/s.
-
+***
 `int getRouterLatency()`
 
 Returns the value of ping time in ms.
-
+***
 `double getLinkSpeed()`
 
 Returns the current link speed in Mb/s.
-
+***
 `double getTransferredMb()`
 
 Returns the transferred data in Mb.
-
+***
 **WifiSpeedTestError**
 
 `public static DEVICE_NOT_SUPPORTED`
@@ -187,7 +202,7 @@ Returns the transferred data in Mb.
 `public static USER_STOPPED_TEST`
 
 `public static EXCEPTION`
-
+***
 **ConnectionIssue**
 
 `public static String CALL_DROP = &quot;CallDrop&quot;;`
@@ -201,91 +216,91 @@ Returns the transferred data in Mb.
 `public static String NO_MOBILE_INTERNET = &quot;NoMobileInternet&quot;;`
 
 `public static String SLOW_INTERNET_SPEED = &quot;SlowInternetSpeed&quot;;`
-
+***
 ### Events (Speed test)
 
 `void onFetchServerFailed()`
 
 This occurs when you have no active server defined in the SDK, or none of them are currently responding over the Internet.
-
+***
 `void onTestStarted()`
 
 This occurs when the speed test process started.
-
+***
 `void onTestFinished(SpeedTestResult result)`
 
 This occurs when the speed test finished successfully.
-
+***
 `void onPingStarted()`
 
 This occurs when the speed test started to measure user&#39;s latency (ping).
-
+***
 `void onPingFinished(int ping)`
 
 This occurs when the speed test finishes measuring user&#39;s latency (ping).
-
+***
 `void onDownloadTestStarted()`
 
 This occurs when the speed test starts to measure user&#39;s download speed.
-
+***
 `void onDownloadTestProgress(int progress, double speedMbs, double transferredMb)`
 
-Occurs during the download speed testing process.
-
+This occurs during the download speed testing process.
+***
 void onDownloadTestFinished(`double speedMbs`)
 
 This occurs when the speed test finishes measuring user&#39;s download speed.
-
+***
 `void onUploadTestStarted()`
 
 This occurs when the speed test starts to measure user&#39;s download speed.
-
+***
 `void onUploadTestProgress(int progress, double speedMbs, double transferredMb)`
 
-Occurs during the upload speed testing process.
-
+This occurs during the upload speed testing process.
+***
 `void onUploadTestFinished(double speedMbs);`
 
-Occurs when the speed test finished measuring user&#39;s upload speed
-
+This occurs when the speed test finished measuring user&#39;s upload speed
+***
 `void onFindingBestServerStarted()`
 
-Occurs when the SDK trying to find the best server
-
+This occurs when the SDK trying to find the best server
+***
 `void onTestFatalError(String errorMessage)`
 
-Occurs when the speed test stopped because of some fatal error
-
+This occurs when the speed test stopped because of some fatal error
+***
 `void onTestInterrupted(String message)`
 
-Occurs when the speed test interrupted by the user
-
+This occurs when the speed test interrupted by the user
+***
 ### Events (Wifi speed test)
 
 `void onTestStarted();`
 
 This occurs when the wifi speed test process started.
-
+***
 `void onPingStarted()`
 
 This occurs when the wifi speed test started to measure user&#39;s router latency (ping).
-
+***
 `void onPingFinished(int timeMs)`
 
 This occurs when the wifi speed test finished measuring user&#39;s router latency (ping).
-
+***
 `void onTestFinished(WifiSpeedTestResult result)`
 
 This occurs when the wifi speed test finished successfully.
-
+***
 `void onTestProgress(int progress, double speedMbs, double transferredMb)`
 
-Occurs during the wifi speed testing process.
-
+This occurs during the wifi speed testing process.
+***
 `void onTestFatalError(WifiSpeedTestError error)`
 
 This occurs when the wifi speed test stopped because of some fatal error.
-
+***
 `void onTestInterrupted(WifiSpeedTestError error)`
 
 This occurs when the wifi speed test is interrupted by the user.

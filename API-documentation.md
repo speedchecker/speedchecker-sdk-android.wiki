@@ -258,5 +258,3 @@ Occurs when the wifi speed test stopped because of some fatal error.
 _void onTestInterrupted(WifiSpeedTestError error)_
 
 Occurs when the wifi speed test is interrupted by user.
-
-Copyright 2019 SpeedChecker Ltd v1.1 Page | 15

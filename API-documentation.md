@@ -247,7 +247,7 @@ This occurs when the speed test starts to measure user&#39;s download speed.
 
 This occurs during the download speed testing process.
 ***
-void onDownloadTestFinished(`double speedMbs`)
+`void onDownloadTestFinished(double speedMbs)`
 
 This occurs when the speed test finishes measuring user&#39;s download speed.
 ***

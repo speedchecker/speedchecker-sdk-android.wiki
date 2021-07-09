@@ -235,9 +235,9 @@ This occurs when the speed test finished successfully.
 
 This occurs when the speed test started to measure user&#39;s latency (ping).
 ***
-`void onPingFinished(int ping)`
+`void onPingFinished(int ping, int jitter)`
 
-This occurs when the speed test finishes measuring user&#39;s latency (ping).
+This occurs when the speed test finishes measuring user&#39;s latency (ping) and jitter.
 ***
 `void onDownloadTestStarted()`
 

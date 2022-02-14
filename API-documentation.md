@@ -223,7 +223,7 @@ List delivered serving cell information and associated measurements.
 
 **SCellInfo**
 
-Сontains cellular info
+Сontains cellular info associated with either Speed Test or YouTube Test
 
 `long getCellId()`
 

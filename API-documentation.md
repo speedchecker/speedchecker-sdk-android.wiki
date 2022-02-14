@@ -19,6 +19,10 @@ This function asks required permissions
 
 This function report connection issue
 ***
+`void startYoutubeTest(Context context, YouTubeTestListener listener)`
+
+This function starts YouTube test.
+***
 
 **SpeedcheckerSDK.SpeedTest**
 
@@ -39,7 +43,7 @@ These functions start a new speed test from your code.
 
 `void setOnSpeedTestListener(SpeedTestListener listener)`
 
-This function sets callbacks which you can use to change Views.
+This function sets callbacks that###  you can use to change Views.
 ***
 
 `void getBestServer(Context context, SpeedTestListener.GetBestServer listener)`
@@ -159,7 +163,7 @@ This function starts a new wifi speed test from your code using the test time pa
 ***
 `void setOnWifiSpeedTestListener(WifiSpeedTestListener listener)`
 
-This function set callbacks which you can use to change Views.
+This function sets callbacks that you can use to change Views.
 ***
 `void interruptTest()`
 
@@ -173,7 +177,7 @@ Returns the current frequency in MHz
 ***
 `int getSignalStrength()`
 
-Returns the received signal strength indicator of the current 802.11 network, in dBm.
+Returns the received signal strength indicator of the current 802.11 networks, in dBm.
 ***
 `double getSpeed()`
 
@@ -191,6 +195,110 @@ Returns the current link speed in Mb/s.
 
 Returns the transferred data in Mb.
 ***
+**YouTubeTestResult** 
+
+Contains measurement results associated with YouTube test.
+
+`long getStartTime()`
+
+Time delay (in milliseconds) before video started playing.
+
+`int getRebufferRate()`
+
+A counter represents how many times BUFFERING events took place during video play.
+ 
+`float getSpeed()`
+
+Download internet speed during the video play (in Mb/s)
+ 
+`String getLastBitrate()`
+
+Represents last playback resolution (e.g. hd1080 or hd2160)
+
+`List<SCellInfo> getCellInfoList()`
+
+List delivered serving cell information and associated measurements. 
+
+***
+
+**SCellInfo**
+
+Сontains cellular info
+
+`long getCellId()`
+
+Returns Cell id
+
+`int getLAC()`
+
+Returns Location Area Code
+
+`int getTAC()`
+
+Returns Tracking Area Code
+
+`int getMCC()`
+
+Returns Mobile Country Code
+
+`int getMNC()`
+
+Returns Mobile Network Code
+
+`int getChannelNumber()`
+
+Returns Absolute Radio Frequency Channel Number
+  
+`String getType()`
+
+Returns Radio Access Type (e.g. WIFI, 5G, 4G, 3G, 2G)
+  
+`boolean isFromDataSim()`
+
+Returns a flag that represents if info about the cell comes from SIM that is used for DATA
+  
+`boolean isFromCallSim()`
+
+Returns a flag that represents if info about the cell comes from SIM that is used for CALLS
+
+`int getLteRSRP()`
+
+Returns LTE Reference Signal Received Power in dBm
+
+`int getLteRSRQ()`
+
+Returns LTE Reference Signal Received Quality in dB
+  
+`int getLteRSSNR()`
+
+Returns LTE Reference Signal Signal-to-Noise Ratio in dB
+  
+`int getLteCQI()`
+
+Returns LTE Channel Quality Indicator
+
+`int getNrRSRP()`
+
+Returns 5G NR SS Reference Signal Received Power in dBm
+  
+`int getNrRSRQ()`
+
+Returns 5G NR SS Reference Signal Received Quality in dB
+  
+`int getNrSINR()`
+
+Returns 5G NR SS Signal-to-Noise and Interference Ratio in dB
+  
+`int getGsmRSSI()`
+
+Returns GSM Received Signal Level (RxLev in dBm)
+  
+`int getWcdmaRSCP()`
+
+Returns 3G WCDMA CPICH RSCP in dBm 
+
+***
+
 **WifiSpeedTestError**
 
 `public static DEVICE_NOT_SUPPORTED`
@@ -229,7 +337,7 @@ This occurs when the speed test process started.
 ***
 `void onTestFinished(SpeedTestResult result)`
 
-This occurs when the speed test finished successfully.
+This occurs when the speed test is finished successfully.
 ***
 `void onPingStarted()`
 
@@ -265,7 +373,7 @@ This occurs when the speed test finished measuring user&#39;s upload speed
 ***
 `void onFindingBestServerStarted()`
 
-This occurs when the SDK trying to find the best server
+This occurs when the SDK tries to find the best server
 ***
 `void onTestFatalError(String errorMessage)`
 
@@ -273,7 +381,7 @@ This occurs when the speed test stopped because of some fatal error
 ***
 `void onTestInterrupted(String message)`
 
-This occurs when the speed test interrupted by the user
+This occurs when the speed test is interrupted by the user
 ***
 ### Events (Wifi speed test)
 
@@ -287,11 +395,11 @@ This occurs when the wifi speed test started to measure user&#39;s router latenc
 ***
 `void onPingFinished(int timeMs)`
 
-This occurs when the wifi speed test finished measuring user&#39;s router latency (ping).
+This occurs when the wifi speed test is finished measuring user&#39;s router latency (ping).
 ***
 `void onTestFinished(WifiSpeedTestResult result)`
 
-This occurs when the wifi speed test finished successfully.
+This occurs when the wifi speed test is finished successfully.
 ***
 `void onTestProgress(int progress, double speedMbs, double transferredMb)`
 
@@ -304,3 +412,17 @@ This occurs when the wifi speed test stopped because of some fatal error.
 `void onTestInterrupted(WifiSpeedTestError error)`
 
 This occurs when the wifi speed test is interrupted by the user.
+
+### Events (YouTube quality tests)
+
+`interface YouTubeTestListener`
+
+An interface for communication during YouTube test.
+
+`onResult(YouTubeTestResult result)`
+
+Callback that returns measurement results from YouTube test. All data is collected in YouTubeTestResult object.
+
+`onError(String msg)`
+
+Returns an error message. Not for UI usage. Mostly for dev and debugging.

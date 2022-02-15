@@ -43,7 +43,7 @@ These functions start a new speed test from your code.
 
 `void setOnSpeedTestListener(SpeedTestListener listener)`
 
-This function sets callbacks that###  you can use to change Views.
+This function sets callbacks that you can use to change Views.
 ***
 
 `void getBestServer(Context context, SpeedTestListener.GetBestServer listener)`

@@ -449,3 +449,19 @@ Returns an error message. Not for UI usage. Mostly for dev and debugging.
 `onProgress(int progress)`
 
 Returns current test progress.
+
+***
+**VoIPCallTaskResult**
+
+`List<VoIPCallResult> callResultList`
+
+List of call result
+
+`int callCompletionSuccessCount`
+
+Count of successfully completed calls.
+
+`int callSetupSuccessCount`
+
+Count of calls setup.
+***

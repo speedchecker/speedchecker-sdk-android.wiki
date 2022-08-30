@@ -431,3 +431,21 @@ Callback that returns measurement results from YouTube test. All data is collect
 `onError(String msg)`
 
 Returns an error message. Not for UI usage. Mostly for dev and debugging.
+
+### Events (VoIP tests)
+
+`interface IVoIPTestListener`
+
+An interface for communication during VoIP test.
+
+`onResult(VoIPCallTaskResult result)`
+
+Callback that returns measurement results from VoIT test. All data is collected in VoIPCallTaskResult object.
+
+`onError(String msg)`
+
+Returns an error message. Not for UI usage. Mostly for dev and debugging.
+
+`onProgress(int progress)`
+
+Returns current test progress.

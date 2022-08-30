@@ -24,7 +24,7 @@ This function report connection issue
 This function starts YouTube test.
 ***
 
-`void VoIPTest.startTest(Context context, callDuration : Long, callCount : Int, rtpTimeout : Long, payloadType : PayloadType)`
+`void VoIPTest.startTest(Context context, Long callDuration, Integer callCount, Long rtpTimeout, PayloadType payloadType, IVoIPTestListener callback)`
 
 This function starts VoIP test.
 ***

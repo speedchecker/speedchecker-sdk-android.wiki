@@ -440,7 +440,7 @@ An interface for communication during VoIP test.
 
 `onResult(VoIPCallTaskResult result)`
 
-Callback that returns measurement results from VoIT test. All data is collected in VoIPCallTaskResult object.
+Callback that returns measurement results from VoIP test. All data is collected in VoIPCallTaskResult object.
 
 `onError(String msg)`
 
@@ -455,7 +455,7 @@ Returns current test progress.
 
 `List<VoIPCallResult> callResultList`
 
-List of call result
+List of call results.
 
 `int callCompletionSuccessCount`
 
@@ -463,11 +463,11 @@ Count of successfully completed calls.
 
 `int callSetupSuccessCount`
 
-Count of calls setup.
+Count of successfully established calls.
 
 `int taskCallAttemptCount`
 
-Count of calls attempt.
+Count of call setup attempts.
 ***
 
 **VoIPCallResult**
@@ -488,10 +488,6 @@ Upload result.
 ***
 
 **RtpResult**
-
-`float maxJitter`
-
-Max Jitter.
 
 `float meanJitter`
 

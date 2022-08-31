@@ -464,4 +464,26 @@ Count of successfully completed calls.
 `int callSetupSuccessCount`
 
 Count of calls setup.
+
+`int taskCallAttemptCount`
+
+Count of calls attempt.
+***
+
+***
+**VoIPCallResult**
+
+`VoIPCallResultState resultState`
+
+Call result state(OK,
+        ERROR,
+        TIMEOUT)
+
+`RtpResult downloadRtpResult`
+
+Download result.
+
+`RtpResult downloadRtpResult`
+
+Upload result.
 ***

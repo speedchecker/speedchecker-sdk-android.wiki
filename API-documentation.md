@@ -470,7 +470,6 @@ Count of calls setup.
 Count of calls attempt.
 ***
 
-***
 **VoIPCallResult**
 
 `VoIPCallResultState resultState`
@@ -486,4 +485,23 @@ Download result.
 `RtpResult downloadRtpResult`
 
 Upload result.
+***
+
+**RtpResult**
+
+`float maxJitter`
+
+Max Jitter.
+
+`float meanJitter`
+
+Mean Jitter.
+
+`long avgStallTime`
+
+Average Stall time.
+
+`float MOS`
+
+MOS
 ***

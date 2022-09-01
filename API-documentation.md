@@ -468,6 +468,10 @@ Count of successfully established calls.
 `int taskCallAttemptCount`
 
 Count of call setup attempts.
+
+`Long getAverageCallSetupTime()`
+
+Returns average calls setup time.
 ***
 
 **VoIPCallResult**
@@ -485,6 +489,10 @@ Download result.
 `RtpResult downloadRtpResult`
 
 Upload result.
+
+`Long callSetupTime`
+
+Call setup time.
 ***
 
 **RtpResult**

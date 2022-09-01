@@ -471,7 +471,7 @@ Count of call setup attempts.
 
 `Long getAverageCallSetupTime()`
 
-Returns average calls setup time.
+Returns average calls setup time in milliseconds.
 ***
 
 **VoIPCallResult**
@@ -492,7 +492,7 @@ Upload result.
 
 `Long callSetupTime`
 
-Call setup time.
+Call setup time in milliseconds
 ***
 
 **RtpResult**

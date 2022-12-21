@@ -1,7 +1,8 @@
+# Documentation
 
-## Documentation
+## Classes
 
-### Classes
+### Speed test
 
 **SpeedcheckerSDK**
 
@@ -12,21 +13,11 @@ This function initialize SDK
 
 `void askPermissions(Activity activity)`
 
-This function asks required permissions
+This function asks for required permissions
 ***
 
 `void reportConnectionIssue(Context context, int connectionIssue, String phoneNumber, String comment, IReportConnectionIssue callback)`
 
-This function report connection issue
-***
-`void startYoutubeTest(Context context, YouTubeTestListener listener)`
-
-This function starts YouTube test.
-***
-
-`void VoIPTest.startTest(Context context, Long callDuration, Integer callCount, Long rtpTimeout, PayloadType payloadType, IVoIPTestListener callback)`
-
-This function starts VoIP test.
 ***
 
 **SpeedcheckerSDK.SpeedTest**
@@ -148,6 +139,9 @@ Returns the Location object of the Server location.
 
 `String City`
 ***
+
+### WiFi network test
+
 **SpeedcheckerSDK.WifiSpeedTest**
 
 `void startTest(Context context)`
@@ -200,7 +194,8 @@ Returns the current link speed in Mb/s.
 
 Returns the transferred data in Mb.
 ***
-**VoIP test** 
+### VoIP test
+
 To start VoIP test use:
 
 `SpeedcheckerSDK.VoIPTest.startTest(
@@ -212,28 +207,24 @@ To start VoIP test use:
                 callback
                );`
 ***
-**VoIP test interface** 
-
 To implement VoIP test interface use:
-`
-IVoIPTestListener callback = new IVoIPTestListener() {
-            @Override
-            public void onResult(VoIPCallTaskResult result) {
-                //handle result
-            }
 
-            @Override
-            public void onProgress(int progress) {
-               //show progress
-            }
+`IVoIPTestListener callback = new IVoIPTestListener() {`
+            `@Override`
+            `public void onResult(VoIPCallTaskResult result) {`
+                `//handle result`
+            `}`
 
-            @Override
-            public void onFatalError(String message) {
-               //handle error
-            }
-        };
-`
-***
+            `@Override`
+            `public void onProgress(int progress) {`
+               `//show progress`
+            `}`
+
+            `@Override`
+            `public void onFatalError(String message) {`
+               `//handle error`
+            `}`
+        `};`
 
 
 **YouTubeTestResult** 

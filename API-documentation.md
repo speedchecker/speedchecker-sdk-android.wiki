@@ -200,6 +200,42 @@ Returns the current link speed in Mb/s.
 
 Returns the transferred data in Mb.
 ***
+**VoIP test** 
+To start VoIP test use:
+
+`SpeedcheckerSDK.VoIPTest.startTest(
+                this,
+                callDuration,
+                callCount,
+                rtpTimeout,
+                payloadType,
+                callback
+               );`
+***
+**VoIP test interface** 
+
+To implement VoIP test interface use:
+`
+IVoIPTestListener callback = new IVoIPTestListener() {
+            @Override
+            public void onResult(VoIPCallTaskResult result) {
+                //handle result
+            }
+
+            @Override
+            public void onProgress(int progress) {
+               //show progress
+            }
+
+            @Override
+            public void onFatalError(String message) {
+               //handle error
+            }
+        };
+`
+***
+
+
 **YouTubeTestResult** 
 
 Contains measurement results associated with YouTube test.

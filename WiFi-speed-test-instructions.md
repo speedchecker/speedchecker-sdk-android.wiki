@@ -1,6 +1,10 @@
 ## Please note that wi-fi speed test is not part of the free version
 
-This module measures speed of the local network  (wi-fi) between user device and the router. It does NOT measure speed of the Internet (for that use [SpeedcheckerSDK.SpeedTest.startTest(this);](https://github.com/speedchecker/speedchecker-sdk-android)
+This module measures speed of the local network  (wi-fi) between user device and the router. It does NOT measure speed of the Internet, for that use 
+
+`SpeedcheckerSDK.SpeedTest.startTest(this);`
+
+For more info refer to [here](https://github.com/speedchecker/speedchecker-sdk-android)
 
 Setup &quot;Wi-fi speed test&quot; module
 

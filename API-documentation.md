@@ -15,6 +15,8 @@ This function asks for required permissions:
 ***
 **SpeedcheckerSDK.SpeedTest**
 
+These functions start a new speed test from your code:
+
 `void startTest(Context context)`
 
 `void startTest(Context context, SpeedTestOptions options)`
@@ -27,36 +29,28 @@ This function asks for required permissions:
 
 `void startTest(Context context, String downloadURL, String uploadURL, SpeedTestOptions options)`
 
-These functions start a new speed test from your code.
-***
+This function sets callbacks that you can use to change _Views_:
 
 `void setOnSpeedTestListener(SpeedTestListener listener)`
 
-This function sets callbacks that you can use to change Views.
-***
+Use this function to get the Server before the test:
 
 `void getBestServer(Context context, SpeedTestListener.GetBestServer listener)`
 
-Use this function to get the Server before the test.
-***
+This function finishes the current speed test from your code:
 
 `void interruptTest()`
 
-This function finishes the current speed test from your code.
-***
+This function will register listeners which will fire when user IP and ISP are available (fire after `onTestFinished()` event):
 
 `void setAfterTestUserInfoListener(SpeedTestListener.AfterTestUserInfo listener)`
 
-This function will register listeners which will fire when user IP and ISP are available (fire after onTestFinished() event).
-***
+Use this interface to get user IP and ISP:
 
 `interface AfterTestUserInfo{`
-
 `void getUserInfoCallback(String IP, String ISP);`
-
 `}`
 
-Use this interface to get user IP and ISP.
 ***
 
 **SpeedTestResult**

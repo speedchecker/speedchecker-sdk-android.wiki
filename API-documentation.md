@@ -110,6 +110,9 @@ This object returns the Location object of the Server location:
 
 `Location Location`
 
+***
+
+
 ### Location 
 
 This object has public fields.
@@ -151,6 +154,8 @@ This function finishes the current wifi network speed test from your code:
 
 `void interruptTest()`
 
+***
+
 ### WifiSpeedTestResult
 
 Returns the current frequency in MHz:
@@ -178,7 +183,23 @@ Returns the transferred data in Mb:
 `double getTransferredMb()`
 ***
 
-##VoIP
+### WifiSpeedTestError
+
+List of errors returned by wifi network speed test:
+
+`public static DEVICE_NOT_SUPPORTED`
+
+`public static EMPTY_RESULT`
+
+`public static NO_CONNECTION`
+
+`public static USER_STOPPED_TEST`
+
+`public static EXCEPTION`
+***
+
+## VoIP
+
 Voice over IP call test. Aims to measure VoIP call performance.
 
 To start VoIP test use:
@@ -194,7 +215,8 @@ To start VoIP test use:
 
 To implement VoIP test interface use:
 
-`IVoIPTestListener callback = new IVoIPTestListener() {
+
+IVoIPTestListener callback = new IVoIPTestListener() {
             @Override
             public void onResult(VoIPCallTaskResult result) {//handle result}
 
@@ -203,7 +225,7 @@ To implement VoIP test interface use:
 
             @Override
             public void onFatalError(String message) {//handle error}
-        };`
+        };
 
 
 ## YouTube
@@ -312,18 +334,9 @@ Returns 3G WCDMA CPICH RSCP in dBm:
 `int getWcdmaRSCP()`
 ***
 
-**WifiSpeedTestError**
 
-`public static DEVICE_NOT_SUPPORTED`
 
-`public static EMPTY_RESULT`
 
-`public static NO_CONNECTION`
-
-`public static USER_STOPPED_TEST`
-
-`public static EXCEPTION`
-***
 **ConnectionIssue**
 
 `public static String CALL_DROP = &quot;CallDrop&quot;;`

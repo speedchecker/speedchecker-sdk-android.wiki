@@ -202,6 +202,8 @@ List of errors returned by wifi network speed test:
 
 Voice over IP call test. Aims to measure VoIP call performance.
 
+### VoIPTest.startTest
+
 To start VoIP test use:
 
 `SpeedcheckerSDK.VoIPTest.startTest(
@@ -213,9 +215,11 @@ To start VoIP test use:
                 callback
                );`
 
+### IVoIPTestListener
+
 To implement VoIP test interface use:
 
-
+`
 IVoIPTestListener callback = new IVoIPTestListener() {
             @Override
             public void onResult(VoIPCallTaskResult result) {//handle result}
@@ -226,7 +230,7 @@ IVoIPTestListener callback = new IVoIPTestListener() {
             @Override
             public void onFatalError(String message) {//handle error}
         };
-
+`
 
 ## YouTube
 ### YouTubeTestResult 

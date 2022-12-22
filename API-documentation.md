@@ -14,10 +14,6 @@ This function initializes SDK
 This function asks for required permissions
 ***
 
-`void reportConnectionIssue(Context context, int connectionIssue, String phoneNumber, String comment, IReportConnectionIssue callback)`
-
-***
-
 **SpeedcheckerSDK.SpeedTest**
 
 `void startTest(Context context)`

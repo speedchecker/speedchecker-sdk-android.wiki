@@ -2,7 +2,7 @@
 
 ### Speed test
 
-**SpeedcheckerSDK**
+### SpeedcheckerSDK
 
 This function initializes SDK:
 
@@ -13,7 +13,7 @@ This function asks for required permissions:
 `void askPermissions(Activity activity)`
 
 ***
-**SpeedcheckerSDK.SpeedTest**
+### SpeedcheckerSDK.SpeedTest
 
 These functions start a new speed test from your code:
 
@@ -53,7 +53,7 @@ void getUserInfoCallback(String IP, String ISP);
 
 ***
 
-**SpeedTestResult**
+### SpeedTestResult
 
 This function Returns a Speed test date:
 
@@ -98,19 +98,23 @@ This function returns the Server object. Please, go to Server classes to get mor
 Also, you may find a few helpers for your scenario. Something like `isValid()` or `hasDownloadSpeed()`
 ***
 
-**Server** (this object has public fields)
+### Server
+
+This object has public fields.
+
+This object returns the value of the Server domain name:
 
 `String Domain`
 
-Returns the value of the Server domain name.
-***
+This object returns the Location object of the Server location:
 
 `Location Location`
 
-Returns the Location object of the Server location.
-***
+### Location 
 
-**Location** (this object has public fields)
+This object has public fields.
+
+This returns country and city:
 
 `String CountryCode`
 
@@ -119,61 +123,63 @@ Returns the Location object of the Server location.
 `String City`
 ***
 
-### WiFi network test
+## WiFi network test
 
-**SpeedcheckerSDK.WifiSpeedTest**
+### SpeedcheckerSDK.WifiSpeedTest
+
+This function starts a new wifi speed test from your code:
 
 `void startTest(Context context)`
 
-This function starts a new wifi speed test from your code.
-***
+This function starts a new wifi speed test from your code using the test time parameter:
+
 `void startTest(Context context, int testTimeSeconds)`
 
-This function starts a new wifi speed test from your code using the test time parameter.
-***
+This function starts a new wifi speed test from your code using the max transfer data limit in Mb:
+
 `void startTest(Context context, double maxTransferDataMb)`
 
-This function starts a new wifi speed test from your code using the max transfer data limit in Mb.
-***
+This function starts a new wifi network speed test from your code using the test time parameter and max transfer data limit in Mb (Only speed to your wifi router is measured in this case):
+
 `void startTest(Context context, int testTimeSeconds, double maxTransferDataMb)`
 
-This function starts a new wifi speed test from your code using the test time parameter and max transfer data limit in Mb.
-***
+This function sets callbacks that you can use to change _Views_:
+
 `void setOnWifiSpeedTestListener(WifiSpeedTestListener listener)`
 
-This function sets callbacks that you can use to change Views.
-***
+This function finishes the current wifi network speed test from your code:
+
 `void interruptTest()`
 
-This function finishes the current wifi speed test from your code.
-***
-**WifiSpeedTestResult**
+### WifiSpeedTestResult
+
+Returns the current frequency in MHz:
 
 `int getFrequency()`
 
-Returns the current frequency in MHz
-***
+Returns the received signal strength indicator of the current 802.11 networks, in dBm:
+
 `int getSignalStrength()`
 
-Returns the received signal strength indicator of the current 802.11 networks, in dBm.
-***
+Returns the value of throughput in Mb/s:
+
 `double getSpeed()`
 
-Returns the value of throughput in Mb/s.
-***
+Returns the value of ping time in ms:
+
 `int getRouterLatency()`
 
-Returns the value of ping time in ms.
-***
+Returns the current link speed (max theoretical throughput) in Mb/s.
+
 `double getLinkSpeed()`
 
-Returns the current link speed in Mb/s.
-***
-`double getTransferredMb()`
+Returns the transferred data in Mb:
 
-Returns the transferred data in Mb.
+`double getTransferredMb()`
 ***
-### VoIP test
+
+##VoIP
+Voice over IP call test. Aims to measure VoIP call performance.
 
 To start VoIP test use:
 
@@ -185,129 +191,125 @@ To start VoIP test use:
                 payloadType,
                 callback
                );`
-***
+
 To implement VoIP test interface use:
 
-`IVoIPTestListener callback = new IVoIPTestListener() {`
-            `@Override`
-            `public void onResult(VoIPCallTaskResult result) {`
-                `//handle result`
-            `}`
+`IVoIPTestListener callback = new IVoIPTestListener() {
+            @Override
+            public void onResult(VoIPCallTaskResult result) {//handle result}
 
-            `@Override`
-            `public void onProgress(int progress) {`
-               `//show progress`
-            `}`
+            @Override
+            public void onProgress(int progress) {//show progress}
 
-            `@Override`
-            `public void onFatalError(String message) {`
-               `//handle error`
-            `}`
-        `};`
+            @Override
+            public void onFatalError(String message) {//handle error}
+        };`
 
 
-**YouTubeTestResult** 
+## YouTube
+### YouTubeTestResult 
 
 Contains measurement results associated with YouTube test.
 
+Time delay (in milliseconds) before video started playing:
+
 `long getStartTime()`
 
-Time delay (in milliseconds) before video started playing.
+A counter represents how many times BUFFERING events took place during video play:
 
 `int getRebufferRate()`
 
-A counter represents how many times BUFFERING events took place during video play.
+Download internet speed during the video play (in Mb/s):
  
 `float getSpeed()`
 
-Download internet speed during the video play (in Mb/s)
+Represents last playback resolution (e.g. hd1080 or hd2160):
  
 `String getLastBitrate()`
 
-Represents last playback resolution (e.g. hd1080 or hd2160)
+List delivered serving cell information and associated measurements: 
 
 `List<SCellInfo> getCellInfoList()`
 
-List delivered serving cell information and associated measurements. 
+List delivered serving cell information and associated measurements: 
 
 ***
 
-**SCellInfo**
+### SCellInfo
 
-Сontains cellular info associated with either Speed Test or YouTube Test
+Сontains cellular info associated with either Speed Test or YouTube Test.
+
+Returns Cell id:
 
 `long getCellId()`
 
-Returns Cell id
+Returns Location Area Code:
 
 `int getLAC()`
 
-Returns Location Area Code
+Returns Tracking Area Code:
 
 `int getTAC()`
 
-Returns Tracking Area Code
+Returns Mobile Country Code:
 
 `int getMCC()`
 
-Returns Mobile Country Code
+Returns Mobile Network Code:
 
 `int getMNC()`
 
-Returns Mobile Network Code
+Returns Absolute Radio Frequency Channel Number:
 
 `int getChannelNumber()`
 
-Returns Absolute Radio Frequency Channel Number
+Returns Radio Access Type (e.g. WIFI, 5G, 4G, 3G, 2G):
   
 `String getType()`
 
-Returns Radio Access Type (e.g. WIFI, 5G, 4G, 3G, 2G)
+Returns a flag that represents if info about the cell comes from SIM that is used for DATA:
   
 `boolean isFromDataSim()`
 
-Returns a flag that represents if info about the cell comes from SIM that is used for DATA
+Returns a flag that represents if info about the cell comes from SIM that is used for CALLS:
   
 `boolean isFromCallSim()`
 
-Returns a flag that represents if info about the cell comes from SIM that is used for CALLS
+Returns LTE Reference Signal Received Power in dBm:
 
 `int getLteRSRP()`
 
-Returns LTE Reference Signal Received Power in dBm
+Returns LTE Reference Signal Received Quality in dB:
 
 `int getLteRSRQ()`
 
-Returns LTE Reference Signal Received Quality in dB
+Returns LTE Reference Signal Signal-to-Noise Ratio in dB:
   
 `int getLteRSSNR()`
 
-Returns LTE Reference Signal Signal-to-Noise Ratio in dB
+Returns LTE Channel Quality Indicator:
   
 `int getLteCQI()`
 
-Returns LTE Channel Quality Indicator
+Returns 5G NR SS Reference Signal Received Power in dBm:
 
 `int getNrRSRP()`
 
-Returns 5G NR SS Reference Signal Received Power in dBm
+Returns 5G NR SS Reference Signal Received Quality in dB:
   
 `int getNrRSRQ()`
 
-Returns 5G NR SS Reference Signal Received Quality in dB
+Returns 5G NR SS Signal-to-Noise and Interference Ratio in dB:
   
 `int getNrSINR()`
 
-Returns 5G NR SS Signal-to-Noise and Interference Ratio in dB
+Returns GSM Received Signal Level (RxLev in dBm):
   
 `int getGsmRSSI()`
 
-Returns GSM Received Signal Level (RxLev in dBm)
+Returns 3G WCDMA CPICH RSCP in dBm:
   
 `int getWcdmaRSCP()`
-
-Returns 3G WCDMA CPICH RSCP in dBm 
-
 ***
 
 **WifiSpeedTestError**

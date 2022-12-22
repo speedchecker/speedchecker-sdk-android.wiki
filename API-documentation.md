@@ -1,5 +1,3 @@
-## Classes
-
 ## Speed test
 
 ### SpeedcheckerSDK

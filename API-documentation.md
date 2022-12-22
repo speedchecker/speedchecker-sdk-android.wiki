@@ -198,41 +198,29 @@ List of errors returned by wifi network speed test:
 `public static EXCEPTION`
 ***
 
-## VoIP
+## YouTube test
 
-Voice over IP call test. Aims to measure VoIP call performance.
+### YouTubeTestListener
 
-### VoIPTest.startTest
+An interface for communication during YouTube test:
 
-To start VoIP test use:
+`interface YouTubeTestListener`
 
-`SpeedcheckerSDK.VoIPTest.startTest(
-                this,
-                callDuration,
-                callCount,
-                rtpTimeout,
-                payloadType,
-                callback
-               );`
+***
 
-### IVoIPTestListener
 
-To implement VoIP test interface use:
+### Callbacks
 
-`
-IVoIPTestListener callback = new IVoIPTestListener() {
-            @Override
-            public void onResult(VoIPCallTaskResult result) {//handle result}
+Callback that returns measurement results from YouTube test. All data is collected in `YouTubeTestResult` object:
 
-            @Override
-            public void onProgress(int progress) {//show progress}
+`onResult(YouTubeTestResult result)`
 
-            @Override
-            public void onFatalError(String message) {//handle error}
-        };
-`
+Returns an error message. Not for UI usage. Mostly for dev and debugging:
 
-## YouTube
+`onError(String msg)`
+
+***
+
 ### YouTubeTestResult 
 
 Contains measurement results associated with YouTube test.
@@ -261,6 +249,123 @@ List delivered serving cell information and associated measurements:
 
 ***
 
+## VoIP test
+
+Voice over IP call test. Aims to measure VoIP call performance.
+
+### VoIPTest.startTest
+
+To start VoIP test use:
+
+`SpeedcheckerSDK.VoIPTest.startTest(
+                this,
+                callDuration,
+                callCount,
+                rtpTimeout,
+                payloadType,
+                callback
+               );`
+
+***
+
+### IVoIPTestListener
+
+An interface for communication during VoIP test:
+
+`interface IVoIPTestListener`
+
+To implement VoIP test interface use:
+
+IVoIPTestListener callback = new IVoIPTestListener() {
+            @Override
+            public void onResult(VoIPCallTaskResult result) {//handle result}
+
+            @Override
+            public void onProgress(int progress) {//show progress}
+
+            @Override
+            public void onFatalError(String message) {//handle error}
+        };
+
+***
+
+### Callbacks
+
+Callback that returns measurement results from VoIP test. All data is collected in `VoIPCallTaskResult` object.
+
+`onResult(VoIPCallTaskResult result)`
+
+Returns an error message. Not for UI usage. Mostly for dev and debugging:
+
+`onError(String msg)`
+
+Returns current test progress:
+
+`onProgress(int progress)`
+
+***
+
+### VoIPCallTaskResult
+
+List of call results:
+
+`List<VoIPCallResult> callResultList`
+
+Count of successfully completed calls:
+
+`int callCompletionSuccessCount`
+
+Count of successfully established calls:
+
+`int callSetupSuccessCount`
+
+Count of call setup attempts:
+
+`int taskCallAttemptCount`
+
+Returns average calls setup time in milliseconds:
+
+`Long getAverageCallSetupTime()`
+
+***
+
+### VoIPCallResult
+
+Call result state(OK, ERROR, TIMEOUT)
+
+`VoIPCallResultState resultState`
+
+Download result:
+
+`RtpResult downloadRtpResult`
+
+Upload result:
+
+`RtpResult downloadRtpResult`
+
+Call setup time in milliseconds:
+
+`Long callSetupTime`
+
+***
+
+### RtpResult
+
+Mean Jitter:
+
+`float meanJitter`
+
+Average Stall time:
+
+`long avgStallTime`
+
+Mean Opinion Score:
+
+`float MOS`
+
+***
+
+## Secondary cell information
 ### SCellInfo
 
 Сontains cellular info associated with either Speed Test or YouTube Test.
@@ -338,10 +443,8 @@ Returns 3G WCDMA CPICH RSCP in dBm:
 `int getWcdmaRSCP()`
 ***
 
-
-
-
-**ConnectionIssue**
+## Reported connection issues
+### ConnectionIssue
 
 `public static String CALL_DROP = &quot;CallDrop&quot;;`
 
@@ -355,182 +458,95 @@ Returns 3G WCDMA CPICH RSCP in dBm:
 
 `public static String SLOW_INTERNET_SPEED = &quot;SlowInternetSpeed&quot;;`
 ***
-### Events (Speed test)
+
+## Events 
+
+### Speed test
 
 `void onFetchServerFailed()`
 
 This occurs when you have no active server defined in the SDK, or none of them are currently responding over the Internet.
-***
+
 `void onTestStarted()`
 
 This occurs when the speed test process started.
-***
+
 `void onTestFinished(SpeedTestResult result)`
 
 This occurs when the speed test is finished successfully.
-***
+
 `void onPingStarted()`
 
 This occurs when the speed test started to measure user&#39;s latency (ping).
-***
+
 `void onPingFinished(int ping, int jitter)`
 
 This occurs when the speed test finishes measuring user&#39;s latency (ping) and jitter.
-***
+
 `void onDownloadTestStarted()`
 
 This occurs when the speed test starts to measure user&#39;s download speed.
-***
+
 `void onDownloadTestProgress(int progress, double speedMbs, double transferredMb)`
 
 This occurs during the download speed testing process.
-***
+
 `void onDownloadTestFinished(double speedMbs)`
 
 This occurs when the speed test finishes measuring user&#39;s download speed.
-***
+
 `void onUploadTestStarted()`
 
 This occurs when the speed test starts to measure user&#39;s download speed.
-***
+
 `void onUploadTestProgress(int progress, double speedMbs, double transferredMb)`
 
 This occurs during the upload speed testing process.
-***
+
 `void onUploadTestFinished(double speedMbs);`
 
 This occurs when the speed test finished measuring user&#39;s upload speed
-***
+
 `void onFindingBestServerStarted()`
 
 This occurs when the SDK tries to find the best server
-***
+
 `void onTestFatalError(String errorMessage)`
 
 This occurs when the speed test stopped because of some fatal error
-***
+
 `void onTestInterrupted(String message)`
 
 This occurs when the speed test is interrupted by the user
-***
-### Events (Wifi speed test)
+
+## Events
+
+### Wifi speed test
 
 `void onTestStarted();`
 
 This occurs when the wifi speed test process started.
-***
+
 `void onPingStarted()`
 
 This occurs when the wifi speed test started to measure user&#39;s router latency (ping).
-***
+
 `void onPingFinished(int timeMs)`
 
 This occurs when the wifi speed test is finished measuring user&#39;s router latency (ping).
-***
+
 `void onTestFinished(WifiSpeedTestResult result)`
 
 This occurs when the wifi speed test is finished successfully.
-***
+
 `void onTestProgress(int progress, double speedMbs, double transferredMb)`
 
 This occurs during the wifi speed testing process.
-***
+
 `void onTestFatalError(WifiSpeedTestError error)`
 
 This occurs when the wifi speed test stopped because of some fatal error.
-***
+
 `void onTestInterrupted(WifiSpeedTestError error)`
 
 This occurs when the wifi speed test is interrupted by the user.
-
-### Events (YouTube quality tests)
-
-`interface YouTubeTestListener`
-
-An interface for communication during YouTube test.
-
-`onResult(YouTubeTestResult result)`
-
-Callback that returns measurement results from YouTube test. All data is collected in YouTubeTestResult object.
-
-`onError(String msg)`
-
-Returns an error message. Not for UI usage. Mostly for dev and debugging.
-
-### Events (VoIP tests)
-
-`interface IVoIPTestListener`
-
-An interface for communication during VoIP test.
-
-`onResult(VoIPCallTaskResult result)`
-
-Callback that returns measurement results from VoIP test. All data is collected in VoIPCallTaskResult object.
-
-`onError(String msg)`
-
-Returns an error message. Not for UI usage. Mostly for dev and debugging.
-
-`onProgress(int progress)`
-
-Returns current test progress.
-
-***
-**VoIPCallTaskResult**
-
-`List<VoIPCallResult> callResultList`
-
-List of call results.
-
-`int callCompletionSuccessCount`
-
-Count of successfully completed calls.
-
-`int callSetupSuccessCount`
-
-Count of successfully established calls.
-
-`int taskCallAttemptCount`
-
-Count of call setup attempts.
-
-`Long getAverageCallSetupTime()`
-
-Returns average calls setup time in milliseconds.
-***
-
-**VoIPCallResult**
-
-`VoIPCallResultState resultState`
-
-Call result state(OK,
-        ERROR,
-        TIMEOUT)
-
-`RtpResult downloadRtpResult`
-
-Download result.
-
-`RtpResult downloadRtpResult`
-
-Upload result.
-
-`Long callSetupTime`
-
-Call setup time in milliseconds
-***
-
-**RtpResult**
-
-`float meanJitter`
-
-Mean Jitter.
-
-`long avgStallTime`
-
-Average Stall time.
-
-`float MOS`
-
-MOS
-***

@@ -1,5 +1,3 @@
-# Documentation
-
 ## Classes
 
 ### Speed test
@@ -8,7 +6,7 @@
 
 `void init(Context context)`
 
-This function initialize SDK
+This function initializes SDK
 ***
 
 `void askPermissions(Activity activity)`

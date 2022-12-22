@@ -1,6 +1,6 @@
 ## Classes
 
-### Speed test
+## Speed test
 
 ### SpeedcheckerSDK
 

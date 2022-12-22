@@ -274,6 +274,7 @@ An interface for communication during VoIP test:
 
 To implement VoIP test interface use:
 
+```javascript
 IVoIPTestListener callback = new IVoIPTestListener() {
             @Override
             public void onResult(VoIPCallTaskResult result) {//handle result}
@@ -284,6 +285,7 @@ IVoIPTestListener callback = new IVoIPTestListener() {
             @Override
             public void onFatalError(String message) {//handle error}
         };
+```
 
 ***
 
@@ -517,7 +519,7 @@ This occurs when the speed test stopped because of some fatal error
 
 This occurs when the speed test is interrupted by the user
 
-## Events
+***
 
 ### Wifi speed test
 

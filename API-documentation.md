@@ -4,16 +4,13 @@
 
 **SpeedcheckerSDK**
 
+This function initializes SDK
 `void init(Context context)`
 
-This function initializes SDK
-***
-
+This function asks for required permissions
 `void askPermissions(Activity activity)`
 
-This function asks for required permissions
 ***
-
 **SpeedcheckerSDK.SpeedTest**
 
 `void startTest(Context context)`

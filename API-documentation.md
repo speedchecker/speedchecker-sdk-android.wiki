@@ -47,65 +47,57 @@ This function will register listeners which will fire when user IP and ISP are a
 
 Use this interface to get user IP and ISP:
 
-`interface AfterTestUserInfo{`
-`void getUserInfoCallback(String IP, String ISP);`
-`}`
+`interface AfterTestUserInfo{
+void getUserInfoCallback(String IP, String ISP);
+}`
 
 ***
 
 **SpeedTestResult**
 
+This function Returns a Speed test date:
+
 `Date getDate()`
 
-Returns a Speed test date
-***
+This function returns the value of download speed in Mb/s:
 
 `Float getDownloadSpeed()`
 
-Returns the value of download speed in Mb/s.
-***
+This function returns the value of upload speed in Mb/s:
 
 `Float getUploadSpeed()`
 
-Returns the value of upload speed in Mb/s.
-***
+This returns the value of ping time in milliseconds:
 
 `public Integer getPing()`
 
-Returns the value of ping time in ms.
-***
+This function returns the value of transferred download data in Megabytes:
 
 `public double getDownloadTransferredMb()`
 
-Returns the value of transferred download data in Mb.
-***
+This function returns the value of transferred upload data in Megabytes:
 
 `public double getUploadTransferredMb()`
 
-Returns the value of transferred upload data in Mb.
-***
+This function returns cross-traffic speed in Mb/s (for a Wifi connection only):
 
 `public Float getDownloadCrossTrafficSpeed()`
 
 `public Float getUploadCrossTrafficSpeed()`
 
-Returns cross-traffic speed in Mb/s (for a Wifi connection only).
-***
+This function returns cross-traffic transferred Mb (for a Wifi connection only):
 
 `public Float getDownloadCrossTrafficTransferredMb()`
 
 `public Float getDownloadCrossTrafficTransferredMb()`
 
-Returns cross-traffic transferred Mb (for a Wifi connection only).
-***
+This function returns the Server object. Please, go to Server classes to get more information:
 
 `Server getServer()`
 
-Returns the Server object. Please, go to Server classes to get more information.
+Also, you may find a few helpers for your scenario. Something like `isValid()` or `hasDownloadSpeed()`
 ***
 
-_\* Also, you could find many &quot;helpers&quot; for your flow. Something like `isValid()` or `hasDownloadSpeed()`._
-***
 **Server** (this object has public fields)
 
 `String Domain`

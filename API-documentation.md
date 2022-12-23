@@ -1,3 +1,5 @@
+# Supported test types, classes, events and callbacks.
+
 ## Speed test
 
 ### SpeedcheckerSDK

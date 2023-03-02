@@ -1,7 +1,8 @@
 Please read the main instructions in [readme file](https://github.com/speedchecker/speedchecker-sdk-android)
 
-Further information about our SDK:
+Proguard rule: -keep class com.speedchecker.android.sdk.** { *; }
 
+Further information about our SDK:
 
 [API documentation](https://github.com/speedchecker/speedchecker-sdk-android/wiki/API-documentation)
 

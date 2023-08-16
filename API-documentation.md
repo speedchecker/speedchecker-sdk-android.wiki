@@ -41,16 +41,6 @@ This function finishes the current speed test from your code:
 
 `void interruptTest()`
 
-This function will register listeners which will fire when user IP and ISP are available (fire after `onTestFinished()` event):
-
-`void setAfterTestUserInfoListener(SpeedTestListener.AfterTestUserInfo listener)`
-
-Use this interface to get user IP and ISP:
-
-`interface AfterTestUserInfo{
-void getUserInfoCallback(String IP, String ISP);
-}`
-
 ***
 
 ### SpeedTestResult

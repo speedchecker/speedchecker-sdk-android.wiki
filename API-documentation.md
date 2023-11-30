@@ -9,6 +9,7 @@ This function initializes SDK:
 `void init(Context context)`
 
 Init SDK with licenseKey
+
 `void init(Context context, String licenseKey)`
 
 This function asks for required permissions:

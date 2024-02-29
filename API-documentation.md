@@ -92,8 +92,6 @@ This function returns the Server object. Please, go to Server classes to get mor
 Also, you may find a few helpers for your scenario. Something like `isValid()` or `hasDownloadSpeed()`
 ***
 
-***
-
 ### SpeedTestOptions
 Set Speed test customization parameters. Not available in free version.
 

@@ -92,6 +92,43 @@ This function returns the Server object. Please, go to Server classes to get mor
 Also, you may find a few helpers for your scenario. Something like `isValid()` or `hasDownloadSpeed()`
 ***
 
+***
+
+### SpeedTestOptions
+Set Speed test customization parameters. Not available in free version.
+
+`public void setSendResultsToSpeedChecker(boolean value)`
+Enable/disable sending speed test result to server.
+
+`public void setSpeedTestType(int value)`
+Set speed test type. 0 - default http protocol, 1 - wss sockets protocol, 2 - server send events protocol.
+
+`public void setDownloadTimeMs(int value)`
+Set download speed test duration in milliseconds.
+
+`public void setUploadTimeMs(int value)`
+Set upload speed test duration in milliseconds.
+
+`public void setDownloadThreadsCount(int value)`
+Set download threads count.
+
+`public void setUploadThreadsCount(int value)`
+Set upload threads count.
+
+`public void setConnectionTimeoutMs(int value)`
+Set connection timeout time in milliseconds, before exit test with error.
+
+`public void setSpeedLimitForAdditionalThreadsMbps(int value)`
+Set speed threshold value in mb/s for increasing threads count. extra_threads_count = current_speed/threshold_values
+
+`public void setAdditionalThreadsCount(int value)`
+Set max additional threads count when speed exceeds threshold value.
+
+`public void setSlidingWindow(int downloadValidSlidingWindowTimeMs, int uploadValidSlidingWindowTimeMs)`
+Set speed sampling interval in milliseconds for download and upload measurements.
+
+***
+
 ### Server
 
 This object has public fields.

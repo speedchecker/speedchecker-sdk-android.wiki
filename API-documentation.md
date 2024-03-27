@@ -89,6 +89,14 @@ This function returns the Server object. Please, go to Server classes to get mor
 
 `Server getServer()`
 
+`String UserISP`
+
+Active data provider name.
+
+`String UserIP`
+
+Active data IP address.
+
 Also, you may find a few helpers for your scenario. Something like `isValid()` or `hasDownloadSpeed()`
 ***
 

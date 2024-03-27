@@ -89,11 +89,11 @@ This function returns the Server object. Please, go to Server classes to get mor
 
 `Server getServer()`
 
-Active data provider name.
+Active data provider name:
 
 `String UserISP`
 
-Active data IP address.
+Active data IP address:
 
 `String UserIP`
 

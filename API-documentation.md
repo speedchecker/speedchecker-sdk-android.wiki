@@ -83,19 +83,19 @@ This function returns cross-traffic transferred Mb (for a Wifi connection only):
 
 `public Float getDownloadCrossTrafficTransferredMb()`
 
-`public Float getDownloadCrossTrafficTransferredMb()`
+`public Float getUploadCrossTrafficTransferredMb()`
 
 This function returns the Server object. Please, go to Server classes to get more information:
 
 `Server getServer()`
 
-`String UserISP`
-
 Active data provider name.
 
-`String UserIP`
+`String UserISP`
 
 Active data IP address.
+
+`String UserIP`
 
 Also, you may find a few helpers for your scenario. Something like `isValid()` or `hasDownloadSpeed()`
 ***

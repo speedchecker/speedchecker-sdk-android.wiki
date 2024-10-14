@@ -1,12 +1,14 @@
 Please read the main instructions in [readme file](https://github.com/speedchecker/speedchecker-sdk-android)
 
 Proguard rules: 
+
 -keep class com.speedchecker.android.sdk.** { *; }
 -keep class retrofit2.** { *; }
 -keep class com.squareup.okhttp.** { *; }
 -keep interface com.squareup.okhttp.** { *; }
 -keep class okhttp3.** { *; }
 -keep interface okhttp3.** { *; }
+
 
 -dontwarn org.bouncycastle.jsse.BCSSLParameters
 -dontwarn org.bouncycastle.jsse.BCSSLSocket

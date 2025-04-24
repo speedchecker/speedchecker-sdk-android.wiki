@@ -91,7 +91,7 @@ This function returns the Server object. Please, go to Server classes to get mor
 
 Packet loss in %: 
 
-Double getPacketLoss()
+`Double getPacketLoss()`
 
 Active data provider name:
 

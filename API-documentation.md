@@ -89,6 +89,10 @@ This function returns the Server object. Please, go to Server classes to get mor
 
 `Server getServer()`
 
+Packet loss in %: 
+
+Double getPacketLoss()
+
 Active data provider name:
 
 `String UserISP`
